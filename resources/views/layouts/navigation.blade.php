@@ -22,6 +22,15 @@
                     <x-nav-link :href="route('series.index')" :active="request()->routeIs('series.*')">
                         {{ __('Series') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('genres.index')" :active="request()->routeIs('genres.*')">
+                        {{ __('Genres') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('providers.index')" :active="request()->routeIs('providers.*')">
+                        {{ __('Providers') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('casts.index')" :active="request()->routeIs('casts.*')">
+                        {{ __('Casts') }}
+                    </x-nav-link>
                     
 
                 </div>

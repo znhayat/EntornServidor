@@ -12,7 +12,7 @@ class CastController extends Controller
      */
     public function index()
     {
-        $casts = Cast::all();
+        $casts = Cast::paginate(10);
         return view('casts.index', compact('casts'));
     }
 

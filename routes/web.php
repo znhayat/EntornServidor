@@ -6,8 +6,9 @@ use App\Http\Controllers\MovieController;
 use App\Http\Controllers\SerieController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\ProviderController;
+use App\Http\Controllers\CastController;
 
-
+use App\Models\Cast;
 
 Route::middleware(['auth'])->group(function () {
     Route::resource('movies', MovieController::class);
@@ -15,9 +16,15 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::resource('series', SerieController::class);
 });
-
-
-
+Route::middleware(['auth'])->group(function () {
+    Route::resource('genres', GenreController::class);
+});
+Route::middleware(['auth'])->group(function () {
+    Route::resource('providers', ProviderController::class);
+});
+Route::middleware(['auth'])->group(function () {
+    Route::resource('casts', CastController::class);
+});
 
 Route::get('/', function () {
     return view('welcome');
@@ -36,5 +43,15 @@ Route::middleware('auth')->group(function () {
 Route::get('/admin', function () {
     return 'Panell Admin';
 })->middleware('role:admin');
+
+Route::resource('series', SerieController::class)->only([
+    'index','show'
+]);
+
+Route::middleware('admin')->group(function () {
+    Route::resource('series', SerieController::class)->except([
+        'index','show'
+    ]);
+});
 
 require __DIR__.'/auth.php';

@@ -46,8 +46,8 @@ class SerieController extends Controller
      */
     public function edit(string $id)
     {
-        $series = Serie::findOrFail($id);
-        return view('series.edit', compact('series'));
+        $serie = Serie::findOrFail($id); // busca la sèrie per ID
+        return view('series.edit', compact('serie')); // envia la variable a la vista
     }
 
     /**

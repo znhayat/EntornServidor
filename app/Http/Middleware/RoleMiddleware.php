@@ -13,18 +13,20 @@ class RoleMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, ...$roles): Response
-    {
 
-        if(!Auth::check()) {
+    /*Aquí comprovo si l’usuari està loguejat i si el seu rol està dins 
+    la llista permesa. Si no, li bloquejo l’accés amb un 403. */
+    public function handle(Request $request, Closure $next, ...$roles)
+    {
+        if (!Auth::check()) {
             return redirect('login');
         }
 
         if (!in_array(Auth::user()->role, $roles)) {
-            abort(403, 'Acces denegat');
+            abort(403, 'Accés denegat');
         }
 
         return $next($request);
-
     }
+
 }

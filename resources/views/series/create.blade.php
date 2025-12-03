@@ -1,43 +1,30 @@
 @extends('layouts.app')
 
 @section('header')
-    <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-        Crear serie
-    </h2>
+    <h2>Crear sèrie</h2>
 @endsection
 
 @section('content')
-<form method="POST" action="{{ route('series.store') }}" class="space-y-4">
+<form method="POST" action="{{ route('series.store') }}">
     @csrf
 
-    <div>
-        <label class="block text-sm font-medium mb-1">Título</label>
-        <input name="title" class="form-input" value="{{ old('title') }}" />
-    </div>
+    <label for="title">Títol</label>
+    <input type="text" id="title" name="title" value="{{ old('title') }}" required>
 
-    <div>
-        <label class="block text-sm font-medium mb-1">Sinopsis</label>
-        <textarea name="synopsis" class="form-textarea">{{ old('synopsis') }}</textarea>
-    </div>
+    <label for="synopsis">Sinopsi</label>
+    <textarea id="synopsis" name="synopsis">{{ old('synopsis') }}</textarea>
 
-    <div class="grid grid-cols-2 gap-4">
-        <div>
-            <label class="block text-sm font-medium mb-1">Temporadas</label>
-            <input name="seasons" class="form-input" value="{{ old('seasons') }}" />
-        </div>
-        <div>
-            <label class="block text-sm font-medium mb-1">Episodios</label>
-            <input name="episodes" class="form-input" value="{{ old('episodes') }}" />
-        </div>
-    </div>
+    <label for="seasons">Temporades</label>
+    <input type="number" id="seasons" name="seasons" value="{{ old('seasons') }}">
 
-    <div>
-        <label class="block text-sm font-medium mb-1">Poster URL</label>
-        <input name="poster_url" class="form-input" value="{{ old('poster_url') }}" />
-    </div>
+    <label for="episodes">Episodis</label>
+    <input type="number" id="episodes" name="episodes" value="{{ old('episodes') }}">
 
-    <div class="flex justify-end gap-2">
-        <a href="{{ route('series.index') }}" class="btn">Cancelar</a>
+    <label for="poster_url">Poster URL</label>
+    <input type="text" id="poster_url" name="poster_url" value="{{ old('poster_url') }}">
+
+    <div style="margin-top:1rem;">
+        <a href="{{ route('series.index') }}" class="btn btn-secondary">Cancel·lar</a>
         <button type="submit" class="btn btn-primary">Guardar</button>
     </div>
 </form>

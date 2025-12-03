@@ -13,4 +13,6 @@ class Serie extends Model
         'episodes',
         'poster_url',
     ];
+    
+    // SENSE relacions de moment
 }

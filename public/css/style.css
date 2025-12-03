@@ -1,0 +1,223 @@
+/* ====== Globals ====== */
+body {
+  font-family: 'Figtree', sans-serif;
+  background-color: #e5eaf3; /* gris-azulat suau */
+  color: #1f2937;
+  margin: 0;
+  padding: 0;
+}
+
+.dark body {
+  background-color: #1e293b; /* gris-azulat fosc */
+  color: #f9fafb;
+}
+
+/* ====== Layout container ====== */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #f0f4f8; /* gris-azulat clar */
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.dark .container {
+  background: #334155; /* gris-azulat fosc */
+  color: #f9fafb;
+}
+
+/* ====== Headers ====== */
+h1, h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.dark h1, .dark h2 {
+  color: #f9fafb;
+}
+
+header, header * {
+  color: #1f2937;
+}
+.dark header, .dark header * {
+  color: #f9fafb;
+}
+
+/* ====== Buttons ====== */
+button, .btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: linear-gradient(90deg, #dc2626, #b91c1c);
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: #4b5563;
+}
+
+/* ====== Inputs & Forms ====== */
+input, textarea, select {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #f8fafc;
+  color: #1f2937;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #475569;
+  color: #f9fafb;
+  border-color: #64748b;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #cbd5e1;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-top: 1rem;
+  display: block;
+}
+
+/* ====== Tables ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  color: #1f2937;
+  background-color: #f8fafc;
+}
+
+th {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background: #f1f5f9;
+}
+
+tr:hover td {
+  background: #dbeafe;
+}
+
+.dark th {
+  background: #475569;
+  color: #f9fafb;
+}
+
+.dark td {
+  background: #334155;
+  color: #f9fafb;
+}
+
+.dark tr:nth-child(even) td {
+  background: #3b4252;
+}
+
+.dark tr:hover td {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Links in tables */
+td a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+}
+td a:hover {
+  text-decoration: underline;
+}
+.dark td a {
+  color: #93c5fd;
+}
+
+/* ====== Alerts ====== */
+.alert {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.alert-success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.alert-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #f9fafb;
+  color: #1f2937;
+}

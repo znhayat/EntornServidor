@@ -12,10 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('cast_movie', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        $table->id();
+        $table->foreignId('movie_id')->constrained()->onDelete('cascade');
+        $table->foreignId('cast_id')->constrained()->onDelete('cascade');
+        $table->string('role')->nullable();  
+        $table->timestamps();
+    });
     }
+
 
     /**
      * Reverse the migrations.

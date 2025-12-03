@@ -1,18 +1,25 @@
-@extends('layout')
+@extends('layouts.app')
+
+@section('header')
+    <h2>Afegir nou actor/actriu</h2>
+@endsection
 
 @section('content')
-    <h1>Afegir nou actor/actriu</h1>
-    <form action="{{ route('casts.store') }}" method="POST">
-        @csrf
-        <label for="name">Nom:</label>
-        <input type="text" id="name" name="name" required><br>
+<form action="{{ route('casts.store') }}" method="POST">
+    @csrf
 
-        <label for="birthdate">Data de naixement:</label>
-        <input type="date" id="birthdate" name="birthdate"><br>
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="name" value="{{ old('name') }}" required>
 
-        <label for="photo_url">URL de la foto:</label>
-        <input type="text" id="photo_url" name="photo_url"><br>
+    <label for="birthdate">Data de naixement</label>
+    <input type="date" id="birthdate" name="birthdate" value="{{ old('birthdate') }}">
 
-        <input type="submit" value="Afegir actor/actriu">
-    </form>
+    <label for="photo_url">URL de la foto</label>
+    <input type="text" id="photo_url" name="photo_url" value="{{ old('photo_url') }}">
+
+    <div style="margin-top:1rem;">
+        <a href="{{ route('casts.index') }}" class="btn btn-secondary">Cancel·lar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+</form>
 @endsection

@@ -1,24 +1,22 @@
 @extends('layouts.app')
 
 @section('header')
-    <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-        Series
-    </h2>
+    <h2>Sèries</h2>
 @endsection
 
 @section('content')
-<div class="flex justify-end mb-4">
-    <a href="{{ route('series.create') }}" class="btn btn-primary">Añadir serie</a>
+<div style="margin-bottom:1rem; text-align:right;">
+    <a href="{{ route('series.create') }}" class="btn btn-primary">Afegir sèrie</a>
 </div>
 
 @if($series->count())
-    <table class="table">
+    <table>
         <thead>
             <tr>
-                <th>Título</th>
-                <th>Temporadas</th>
-                <th>Episodios</th>
-                <th>Acciones</th>
+                <th>Títol</th>
+                <th>Temporades</th>
+                <th>Episodis</th>
+                <th>Accions</th>
             </tr>
         </thead>
         <tbody>
@@ -27,9 +25,9 @@
                     <td>{{ $serie->title }}</td>
                     <td>{{ $serie->seasons }}</td>
                     <td>{{ $serie->episodes }}</td>
-                    <td class="space-x-2">
+                    <td>
                         <a href="{{ route('series.edit', $serie->id) }}" class="btn btn-warning">Editar</a>
-                        <form action="{{ route('series.destroy', $serie->id) }}" method="POST" class="inline">
+                        <form action="{{ route('series.destroy', $serie->id) }}" method="POST" style="display:inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger">Eliminar</button>
@@ -40,10 +38,10 @@
         </tbody>
     </table>
 
-    <div class="mt-4">
+    <div style="margin-top:1rem;">
         {{ $series->links() }}
     </div>
 @else
-    <p class="text-gray-500 dark:text-gray-400">No hay series registradas.</p>
+    <p>No hi ha sèries registrades.</p>
 @endif
 @endsection

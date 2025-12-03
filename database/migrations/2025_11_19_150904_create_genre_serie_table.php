@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('genre_serie', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('serie_id')->constrained()->onDelete('cascade');
+            $table->foreignId('genre_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
+
 
     /**
      * Reverse the migrations.

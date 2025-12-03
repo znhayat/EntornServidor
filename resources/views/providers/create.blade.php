@@ -1,15 +1,22 @@
-@extends('layout')
+@extends('layouts.app')
+
+@section('header')
+    <h2>Afegir nou proveïdor</h2>
+@endsection
 
 @section('content')
-    <h1>Afegir nou proveïdor</h1>
-    <form action="{{ route('providers.store') }}" method="POST">
-        @csrf
-        <label for="name">Nom:</label>
-        <input type="text" id="name" name="name" required><br>
+<form action="{{ route('providers.store') }}" method="POST">
+    @csrf
 
-        <label for="logo_url">URL del logo:</label>
-        <input type="text" id="logo_url" name="logo_url"><br>
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="name" value="{{ old('name') }}" required>
 
-        <input type="submit" value="Afegir proveïdor">
-    </form>
+    <label for="logo_url">URL del logo</label>
+    <input type="text" id="logo_url" name="logo_url" value="{{ old('logo_url') }}">
+
+    <div style="margin-top:1rem;">
+        <a href="{{ route('providers.index') }}" class="btn btn-secondary">Cancel·lar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+    </div>
+</form>
 @endsection
