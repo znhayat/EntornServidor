@@ -12,8 +12,5 @@ class Provider extends Model
     // Afegir 'logo_url' si la taula el té
     protected $fillable = ['name', 'logo_url'];
 
-    public function movies()
-    {
-        return $this->belongsToMany(Movie::class, 'movie_provider');
-    }
+   
 }

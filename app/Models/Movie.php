@@ -11,7 +11,19 @@ class Movie extends Model
         'synopsis',
         'release_date',
         'poster_url',
+        'tmdb_id',
     ];
+
+
+    public function genres()
+    {
+        return $this->belongsToMany(Genre::class, 'genre_movie');
+    }
     
-    // SENSE relacions de moment
+    public function casts()
+    {
+        return $this->belongsToMany(Cast::class, 'cast_movie')
+                    ->withPivot('role')
+                    ->withTimestamps();
+    }
 }

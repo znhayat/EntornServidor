@@ -9,7 +9,7 @@ class Cast extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'birthdate', 'photo'];
+    protected $fillable = ['name', 'birthdate', 'photo', 'tmdb_id'];
 
     public function movies()
     {

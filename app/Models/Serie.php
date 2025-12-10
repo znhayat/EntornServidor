@@ -13,6 +13,10 @@ class Serie extends Model
         'episodes',
         'poster_url',
     ];
+    public function genres()
+    {
+        return $this->belongsToMany(Genre::class, 'genre_serie');
+    }
+
     
-    // SENSE relacions de moment
 }

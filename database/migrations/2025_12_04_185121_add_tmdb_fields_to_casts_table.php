@@ -11,11 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('serie_provider', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('serie_id')->constrained()->onDelete('cascade');
-            $table->foreignId('provider_id')->constrained()->onDelete('cascade');
-            $table->timestamps();
+        Schema::table('casts', function (Blueprint $table) {
+            $table->unsignedBigInteger('tmdb_id')->after('id');
         });
     }
 
@@ -24,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('serie_provider');
+        Schema::table('casts', function (Blueprint $table) {
+            //
+        });
     }
 };
